@@ -56,9 +56,9 @@ The following table lists settings and their defaults for third-party applicatio
 
 ## Other Environment Settings
 
-### DJANGO_ACCOUNT_ALLOW_REGISTRATION
+### DJANGO_ACCOUNT_SIGNUP_ENABLED
 
-Allows you to enable or disable user registration through django-allauth without disabling other characteristics like authentication and account management. (Django Setting: ACCOUNT_ALLOW_REGISTRATION)
+Allows you to enable or disable user registration through django-allauth without disabling other characteristics like authentication and account management. (Django Setting: ACCOUNT_SIGNUP_ENABLED)
 
 ### DJANGO_ADMIN_FORCE_ALLAUTH
 

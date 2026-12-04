@@ -48,7 +48,7 @@ DJANGO_GCP_STORAGE_BUCKET_NAME=
 {% endif %}
 # django-allauth
 # ------------------------------------------------------------------------------
-DJANGO_ACCOUNT_ALLOW_REGISTRATION=True
+DJANGO_ACCOUNT_SIGNUP_ENABLED=True
 
 # Gunicorn
 # ------------------------------------------------------------------------------
