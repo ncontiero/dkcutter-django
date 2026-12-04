@@ -359,8 +359,9 @@ SENTRY_DSN = config("SENTRY_DSN")
 SENTRY_LOG_LEVEL = config("DJANGO_SENTRY_LOG_LEVEL", default=logging.INFO, cast=int)
 
 sentry_logging = LoggingIntegration(
-    level=SENTRY_LOG_LEVEL,  # Capture info and above as breadcrumbs
+    breadcrumb_level=SENTRY_LOG_LEVEL,  # Capture info and above as breadcrumbs
     event_level=logging.ERROR,  # Send errors as events
+    level=None,  # Don't send logs as Sentry Logs by default
 )
 
 {%- if dkcutter.useCelery %}
@@ -379,6 +380,9 @@ sentry_sdk.init(
     integrations=integrations,
     environment=config("SENTRY_ENVIRONMENT", default="production"),
     traces_sample_rate=config("SENTRY_TRACES_SAMPLE_RATE", default=0.0, cast=float),
+    # Don't send user details or request/response bodies by default.
+    # https://docs.sentry.io/platforms/python/data-management/data-collected/
+    data_collection={"user_info": False, "http_bodies": []},
 )
 {% endif %}
 {% if dkcutter.restFramework == 'DRF' -%}
