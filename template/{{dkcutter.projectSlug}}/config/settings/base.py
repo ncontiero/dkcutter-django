@@ -308,8 +308,9 @@ CELERY_WORKER_HIJACK_ROOT_LOGGER = False
 {%- endif %}
 # django-allauth
 # ------------------------------------------------------------------------------
-ACCOUNT_ALLOW_REGISTRATION = config(
-    "DJANGO_ACCOUNT_ALLOW_REGISTRATION",
+# https://docs.allauth.org/en/latest/account/configuration.html
+ACCOUNT_SIGNUP_ENABLED = config(
+    "DJANGO_ACCOUNT_SIGNUP_ENABLED",
     default=True,
     cast=bool,
 )
@@ -325,8 +326,6 @@ ACCOUNT_USER_MODEL_USERNAME_FIELD = None
 {%- endif %}
 # https://docs.allauth.org/en/latest/account/configuration.html
 ACCOUNT_EMAIL_VERIFICATION = "mandatory"
-# https://docs.allauth.org/en/latest/account/configuration.html
-ACCOUNT_ADAPTER = "{{dkcutter.projectSlug}}.users.adapters.AccountAdapter"
 # https://docs.allauth.org/en/latest/account/forms.html
 ACCOUNT_FORMS = {"signup": "{{dkcutter.projectSlug}}.users.forms.UserSignupForm"}
 # https://docs.allauth.org/en/latest/socialaccount/configuration.html

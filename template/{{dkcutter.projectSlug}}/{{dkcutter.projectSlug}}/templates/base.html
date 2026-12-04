@@ -61,7 +61,7 @@
             {# URL provided by django-allauth/account/urls.py #}
             <a class="{% endraw %}{{ 'link ' if not dkcutter.useTailwind }}{% raw %}link-primary" href="{% url 'account_logout' %}">Sign Out</a>
           {% else %}
-            {% if ACCOUNT_ALLOW_REGISTRATION %}
+            {% if ACCOUNT_SIGNUP_ENABLED %}
               {# URL provided by django-allauth/account/urls.py #}
               <a class="{% endraw %}{{ 'link ' if not dkcutter.useTailwind }}{% raw %}link-primary" href="{% url 'account_signup' %}">Sign Up</a>
             {% endif %}
