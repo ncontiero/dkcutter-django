@@ -57,7 +57,7 @@ services:
   {%- if dkcutter.useCelery %}
 
   redis:
-    image: docker.io/redis:8@sha256:1f88291b4c57bdf249f02eb085a8669889b2d2954e91d4de5118a5da6b78dd53
+    image: docker.io/redis:8@sha256:56a1737794e36c3ebe8a4544a8ab421af3ab1a6488fb2238aec228c404933fed
     container_name: {{ dkcutter.projectSlug }}_local_redis
     volumes:
       - {{ dkcutter.projectSlug }}_local_redis_data:/data
