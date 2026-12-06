@@ -82,8 +82,7 @@ function runProjectCheckTest(combination: Combination) {
 
       // djLint
       const autofixableRules = "H014,T001";
-      // TODO: remove T002 when fixed https://github.com/djlint/djLint/issues/687
-      const ignoredRules = "H006,H030,H031,T002";
+      const ignoredRules = "H006,H030,H031";
       await x(
         "djlint",
         ["--lint", "--ignore", `${autofixableRules},${ignoredRules}`, "."],
