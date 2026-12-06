@@ -9,10 +9,10 @@ classifiers = [
 ]
 dependencies = [
   "django-upgrade==1.33.0",
-  "djlint==1.54.2",
+  "djlint==1.54.3",
   "jinja2==3.1.6",
   "ruff==0.17.6",
-  "tox==4.67.17",
+  "tox==4.67.19",
   "tox-uv==1.37.10",
 ]
 
