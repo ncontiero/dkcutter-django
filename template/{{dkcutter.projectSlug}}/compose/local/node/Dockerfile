@@ -1,4 +1,4 @@
-FROM docker.io/node:24.23.0-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+FROM docker.io/node:24.24.0-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05602f07d688cf2c0202
 
 ARG APP_HOME=/app
 WORKDIR ${APP_HOME}
@@ -32,7 +32,7 @@ COPY ./emails/package.json ${APP_HOME}/emails/
 
 RUN yarn install
 {% elif dkcutter.pkgManager == "bun" -%}
-COPY --from=docker.io/oven/bun:1.4.5-slim@sha256:b780593f3e10918cbdaec3d5a08d52224b9198069a65eb47812085c2ec007643 \
+COPY --from=docker.io/oven/bun:1.5.0-slim@sha256:87bb0c95059d336a4f0eeb75385e4035a6027e7323ac0d91587c2fa83e44123d \
   /usr/local/bin/bun \
   /usr/local/bin/bun
 
